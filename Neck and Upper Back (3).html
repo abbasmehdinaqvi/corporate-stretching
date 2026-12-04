@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neck and Upper Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and practical, like a good physio handout
+   IDEA a physiotherapy exercise sheet that comes alive and coaches you through it
+   PICTURE a large animated figure doing the current move, target muscle glowing coral, timer ring beside it
+   COLOUR white ground, deep physio blue band, coral for the muscle being worked
+   TYPE Lexend for titles, Source Sans 3 for text
+   LAYOUT laptop: blue coach band (figure left, cues right), then exercise cards in 4 columns; phone: title, figure, cues, cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1424);--ink:light-dark(#14213d,#e7ecf6);--mute:light-dark(#4a5875,#a7b3cc);--band:light-dark(#1f3f8f,#142a5e);--panel:light-dark(#eef2fb,#16203a);--line:light-dark(#d8e0ef,#26324f);--hl:#ef5b3f;--skin:light-dark(#f0dccb,#dcc2aa);--edge:light-dark(#6d5444,#4a372b);--hair:light-dark(#3b302c,#2a211d);--prop:light-dark(#b8c3d8,#56627f);--wall:light-dark(#eaf0f9,#1b2645);--stage:light-dark(#ffffff,#111a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.play{padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top,0px))}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto}
+.play{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:24px}
+.top p{max-width:46ch;margin:8px 0 0;color:#d6e0f7}
+.total{font-family:Lexend;font-size:15px;color:#d6e0f7;white-space:nowrap}
+.total b{font-size:28px;color:#fff;font-weight:600}
+.coach{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+.stage{background:var(--stage);border-radius:18px;display:grid;place-items:center;padding:12px;min-height:340px}
+.stage svg{width:100%;max-width:460px;height:auto;display:block}
+.cue{display:flex;flex-direction:column;gap:14px}
+.cue .k{font-size:15px;color:#c3d1f1}
+.cue h3{font-size:clamp(26px,3vw,34px)}
+.cue ol{margin:0;padding-left:22px}
+.cue li{margin-bottom:4px}
+.dose{display:inline-block;background:#fff;color:#1f3f8f;font-weight:600;border-radius:999px;padding:4px 14px;font-size:15px}
+.side{color:#ffd2c7;font-weight:600}
+.clock{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto}
+.ring{position:relative;width:110px;height:110px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .tr{stroke:#3a5cb3}.ring .pr{stroke:var(--hl);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:600 28px Lexend;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid transparent;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd2c7;outline-offset:2px}
+.go{background:var(--hl);color:#fff}.go:hover{background:#d84a2f}
+.ghost{background:transparent;color:#fff;border-color:#6b86c9}.ghost:hover{background:#2a4ea6}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots{gap:2px}
+.dots button{min-height:32px;width:34px;padding:0;background:transparent;border:0;display:grid;place-items:center}
+.dots button::after{content:"";width:26px;height:10px;border-radius:5px;background:#3a5cb3}
+.dots button.on::after{background:#fff}.dots button.done::after{background:#8ea6dc}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{background:var(--panel)}
+.card .pic svg{display:block;width:100%;height:auto}
+.card .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .t{font-size:15px;color:var(--mute)}
+.card ol{margin:0;padding-left:20px;font-size:16px}
+.card .d{font-weight:600}
+.card .r{font-size:15px;border-left:3px solid var(--hl);padding-left:10px;color:var(--mute)}
+.card button{margin-top:auto;align-self:start;background:var(--panel);color:var(--ink);border-color:var(--line)}
+.card button:hover{border-color:var(--edge)}
+.card button:focus-visible{outline-color:var(--hl)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:6px}
+.warn{background:var(--panel);border-radius:16px;padding:20px}
+.warn h2{color:var(--hl)}
+.small{font-size:14px;color:var(--mute);margin-top:24px;max-width:80ch}
+svg .sk{fill:var(--skin);stroke:var(--edge);stroke-width:1.3;stroke-linejoin:round}
+svg .hair{fill:var(--hair)}
+svg .ln{fill:none;stroke:var(--edge);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+svg .faint{opacity:.45}
+svg .limbE{fill:none;stroke:var(--edge);stroke-width:16.6;stroke-linecap:round;stroke-linejoin:round}
+svg .limb{fill:none;stroke:var(--skin);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+svg .ghost{fill:none;stroke:var(--edge);stroke-width:1.2;stroke-dasharray:3 3;opacity:.5}
+svg .gl{fill:none;stroke:var(--edge);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;opacity:.12}
+svg .hl{fill:var(--hl)}
+svg .arw{fill:none;stroke:var(--hl);stroke-width:2.6;stroke-linecap:round}
+svg .arwh{fill:var(--hl)}
+svg .guide{fill:none;stroke:var(--hl);stroke-width:1.6;stroke-dasharray:4 4;opacity:.75}
+svg .prop{fill:var(--prop)}
+svg .wall{fill:var(--wall)}
+svg .pill{fill:var(--ink)}
+svg .cap{fill:var(--bg);font:600 10.5px "Source Sans 3",system-ui,sans-serif;text-anchor:middle}
+svg .lab{fill:var(--mute);font:600 8.5px "Source Sans 3",system-ui,sans-serif;text-anchor:end}
+@media(prefers-reduced-motion:reduce){.ring .pr{transition:none}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--band);color:#fff;padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -1px 0 #ffffff22;transform:translateY(110%);transition:transform .25s}
+.mini.on{transform:none}
+.mini .mn{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mt{font:600 22px Lexend;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini button{padding:0 14px}
+@media(max-width:700px){
+.coach{grid-template-columns:minmax(0,1fr);gap:14px}
+.top{margin-bottom:16px}
+.top p{font-size:16px}
+.total b{font-size:22px}
+.stage{min-height:0;padding:6px;border-radius:14px}
+.stage svg{max-width:min(250px,62vw)}
+.cue{gap:10px}
+.cue h3{font-size:26px}
+.cue .k{font-size:14px}
+.clock{order:1;margin-top:0;gap:14px;flex-wrap:nowrap}
+.cue ol{order:2;font-size:16px}
+.side{order:3;font-size:16px}
+.dots{order:4;justify-content:center}
+.ring{width:84px;height:84px}
+.ring span{font-size:22px}
+.btns{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.btns .go{grid-column:1/-1;min-height:48px;font-size:17px}
+.btns .ghost{padding:0 6px}
+.card .pic svg{max-width:230px;margin:0 auto}
+.card button{align-self:stretch}
+.warn{padding:16px}
+}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}h1{font-size:30px}h2{font-size:24px}body{font-size:16px}.top p{display:none}}
+@media(prefers-reduced-motion:reduce){.mini{transition:none}}
+</style>
+</head>
+<body>
+<section class="band play" id="coach">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Stiff neck and upper back routine</h1>
+    <p>Eight gentle moves for a tight neck and the sore spot just below it on the right. Press start and follow the figure; the coral area is what you should feel working.</p>
+   </div>
+   <div class="total">Whole routine <b id="tot"></b></div>
+  </div>
+  <div class="coach">
+   <div class="stage" id="stage" aria-live="off"></div>
+   <div class="cue">
+    <div class="k" id="step"></div>
+    <h3 id="name"></h3>
+    <div><span class="dose" id="dose"></span></div>
+    <ol id="how"></ol>
+    <div class="side" id="sidecue"></div>
+    <div class="clock">
+     <div class="ring"><svg viewBox="0 0 110 110"><circle class="tr" cx="55" cy="55" r="48"/><circle class="pr" id="pr" cx="55" cy="55" r="48"/></svg><span id="sec"></span></div>
+     <div class="btns">
+      <button class="go" id="go">Start</button>
+      <button class="ghost" id="prev" aria-label="Previous exercise">Back</button>
+      <button class="ghost" id="next" aria-label="Next exercise">Next</button>
+      <button class="ghost" id="reset">Restart</button>
+     </div>
+    </div>
+    <div class="dots" id="dots"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="mini" id="mini" aria-hidden="true"><span class="mn" id="mn"></span><span class="mt" id="mt"></span><button class="go" id="mgo" tabindex="-1">Pause</button></div>
+
+<section class="band">
+ <div class="wrap">
+  <h2>All eight exercises</h2>
+  <p style="color:var(--mute);margin-bottom:20px">Do the routine once or twice a day, and the two right-side stretches (2 and 3) whenever you notice the ache during work.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap cols">
+  <div>
+   <h2>Why the right side, just below the neck</h2>
+   <p>That spot is usually where three muscles meet: the upper trapezius (top of the shoulder), the levator scapulae (runs from the neck to the top corner of the shoulder blade) and the rhomboids (between the spine and shoulder blade).</p>
+   <p>A forward head and a right hand that lives on the mouse keep them working all day. The stretches lengthen them; the chin tucks, squeezes and wall angels strengthen the muscles that should be holding your posture instead.</p>
+  </div>
+  <div>
+   <h2>Desk habits that help</h2>
+   <ul>
+    <li>Top of the screen at eye level; laptop on a stand with a separate keyboard.</li>
+    <li>Mouse close to the keyboard so your right elbow stays by your side.</li>
+    <li>Forearms supported on the desk or armrests, shoulders relaxed down.</li>
+    <li>Phone held up at eye level, not in your lap.</li>
+    <li>Get up every 30 to 45 minutes; do one chin tuck set and one shoulder roll set.</li>
+    <li>For a knot, lean the right side against a wall on a tennis ball for 60 to 90 seconds.</li>
+    <li>A warm shower or heat pack for 10 to 15 minutes before stretching loosens things up.</li>
+   </ul>
+  </div>
+  <div class="warn">
+   <h2>See a doctor if</h2>
+   <ul>
+    <li>Pain, numbness, tingling or weakness travels down your arm into your hand.</li>
+    <li>It started after a fall, accident or blow to the head.</li>
+    <li>You also have fever, severe headache, dizziness or trouble with balance.</li>
+    <li>It wakes you at night or is getting worse rather than better.</li>
+    <li>There's no improvement after 4 to 6 weeks of doing these regularly.</li>
+   </ul>
+   <p style="margin-top:12px">A physiotherapist can check what's actually tight or weak and adjust this plan for you.</p>
+  </div>
+ </div>
+ <p class="wrap small">General guidance, not a diagnosis. Move slowly and stay in a range that feels like a gentle stretch (about 3 to 4 out of 10). Stop any move that gives sharp pain, pins and needles or dizziness.</p>
+</section>
+
+<script>
+{
+const KT='0;.12;.35;.75;.92;1',KS='0 0 1 1;.42 0 .58 1;0 0 1 1;.42 0 .58 1;0 0 1 1';
+const sq=(a,b)=>[a,a,b,b,a,a].join(';');
+const sp=`keyTimes="${KT}" calcMode="spline" keySplines="${KS}" repeatCount="indefinite"`;
+const tr=(t,a,b,d)=>`<animateTransform attributeName="transform" type="${t}" values="${sq(a,b)}" ${sp} dur="${d}s" additive="sum"/>`;
+const md=(a,b,d)=>`<animate attributeName="d" values="${sq(a,b)}" ${sp} dur="${d}s"/>`;
+const op=(d)=>`<animate attributeName="opacity" values="${sq(.3,.95)}" ${sp} dur="${d}s"/>`;
+const arw=(p,x,y,a,d)=>`<g opacity="0"><animate attributeName="opacity" values="0;0;1;.15;0;0" ${sp} dur="${d}s"/><path class="arw" d="${p}"/><path class="arwh" d="M-2 -5L8 0L-2 5Z" transform="translate(${x} ${y}) rotate(${a})"/></g>`;
+const cap=(t,d,kt='0;.12;.35;.75;.92')=>{const n=kt.split(';').length;return `<rect class="pill" x="14" y="199" width="172" height="19" rx="9.5"/>`+t.map((s,i)=>{const v=Array.from({length:n},(_,j)=>j===i||(i===0&&j===n-1&&n>t.length)?1:0).join(';');return `<text class="cap" x="100" y="212" opacity="${i?0:1}">${s}<animate attributeName="opacity" values="${v}" keyTimes="${kt}" calcMode="discrete" dur="${d}s" repeatCount="indefinite"/></text>`}).join('')};
+const fig=(lab,d,inner,caps,kt)=>`<svg viewBox="0 0 200 220" data-d="${d}" role="img" aria-label="${caps.join(', ')}">${inner}<text class="lab" x="192" y="13">${lab}</text>${cap(caps,d,kt)}</svg>`;
+const mir=p=>p.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g,(m,x,y)=>`${+(200-x).toFixed(1)} ${y}`);
+const limb=p=>`<path class="limbE" d="${p}"/><path class="limb" d="${p}"/>`;
+const limbA=(a,b,d)=>`<path class="limbE" d="${a}">${md(a,b,d)}</path><path class="limb" d="${a}">${md(a,b,d)}</path>`;
+const hl=(p,d,b)=>`<path class="hl" d="${p}">${b?md(p,b,d):''}${op(d)}</path>`;
+
+/* back and front views */
+const ARM='M48 116C42 140 40 156 41 170C42 186 44 204 46 226';
+const ARMS=limb(ARM)+limb(mir(ARM));
+const TORSO='M110 84C114 96 128 101 143 104C152 106 157 112 158 120C158 128 152 132 142 134L139 226H61L58 134C48 132 42 128 42 120C43 112 48 106 57 104C72 101 86 96 90 84';
+const TOR=`<path class="sk" d="${TORSO}"/>`;
+const HB='M100 22C115 22 123 34 123 50C123 64 116 74 108 78L92 78C84 74 77 64 77 50C77 34 85 22 100 22Z';
+const NECK='<path class="sk" d="M90 62V96H110V62Z"/>';
+const EARS=(r='')=>`<ellipse class="sk" cx="76.5" cy="54" rx="4" ry="8"/><g>${r}<ellipse class="sk" cx="123.5" cy="54" rx="4" ry="8"/></g>`;
+const headBack=(a='',r='',x='')=>`<g>${a}${NECK}${x}${EARS(r)}<path class="sk" d="${HB}"/><path class="hair" d="M100 21C116 21 124 34 124 50C124 60 120 68 114 72C106 70 94 70 86 72C80 68 76 60 76 50C76 34 84 21 100 21Z"/></g>`;
+const SCAP='M114 114C113 130 113 146 112 158C122 146 132 132 138 121C130 117 122 115 114 114Z',SSP='M114 122L136 119';
+const BACK=(aL='',aR='')=>`<path class="ln faint" d="M100 98V198"/><g>${aL}<path class="ln" d="${mir(SCAP)}"/><path class="ln" d="${mir(SSP)}"/></g><g>${aR}<path class="ln" d="${SCAP}"/><path class="ln" d="${SSP}"/></g>`;
+const TRAP='M109 86C113 97 127 102 143 105C151 107 154 112 151 116C138 114 124 116 104 128C103 112 105 98 109 86Z';
+const LEV='M106 86C109 96 113 105 117 116L111 118C108 107 105 97 102 88Z';
+const RH='M102 108L113 116L112 154L102 146Z',RHb='M102 108L106 116L105 154L102 146Z';
+const HF='M100 22C115 22 123 34 123 50C123 64 116 74 108 79C105 81 102 82 100 82C98 82 95 81 92 79C84 74 77 64 77 50C77 34 85 22 100 22Z';
+const headFront=`${NECK}${EARS()}<path class="sk" d="${HF}"/><path class="hair" d="M77 48C77 32 87 21 100 21C113 21 123 32 123 48C118 38 110 33 100 33C90 33 82 38 77 48Z"/><path class="ln" d="M88 47Q92 45 95.5 46.5M112 47Q108 45 104.5 46.5M89.5 53H95M105 53H110.5M100 50L97.5 60.5L101 61.5M95.5 68.5Q100 70.5 104.5 68.5"/>`;
+
+/* side view, facing right */
+const HS='M98 22C116 20 130 32 131 47C131 51 132 54 135 59L137.5 65.5C136 67.5 134 67.5 132.5 68C133 71 132.5 73.5 131.5 75.5C131.5 79 129.5 83.5 124 85C118 86.5 112.5 84.5 110 82C103 82 95 79 88 75C80 70 75.5 60 75.5 49C76 33 84 23 98 22Z';
+const headSide=`<path class="sk" d="${HS}"/><path class="hair" d="M98 21C116 19 129.5 30 130.5 44C121 38 107 36 97 40C91 48 88 58 86 70C78.5 64 75 56 75 48C75.5 32 84 22 98 21Z"/><ellipse class="sk" cx="97" cy="57" rx="4.5" ry="7.5"/><path class="ln" d="M121 52.5L126 52M119 47Q123 45.5 127.5 46.5M131 74.5L127 75"/>`;
+
+const SVG={
+ chin:fig('Seen from the side',6,(()=>{const d=6,nA='M84 66C86 80 88 94 88 112L124 112C119 101 115 92 112 82Z',nB='M75 67C79 80 86 94 88 112L124 112C117 101 109 93 103 83Z';
+  return `<path class="ghost" d="${HS}"/><path class="sk" d="${nA}">${md(nA,nB,d)}</path><path class="sk" d="M88 104C80 112 76 128 76 150L78 226H134L130 162C135 142 133 120 125 108C113 101 98 100 88 104Z"/>${limb('M101 116C100 138 99 156 99 170L128 180')}<g>${tr('translate','0 0','-9 1',d)}${headSide}</g>${hl('M108 86C112 95 116 103 119 110L113 111C110 102 107 95 104 88Z',d,'M99 87C106 95 113 103 119 110L113 111C108 102 102 95 96 89Z')}${arw('M152 96H134',134,96,180,d)}`})(),['Sit tall, eyes level','Glide head straight back','Hold 3 s, double chin','Relax']),
+ trap:fig('Seen from behind',9,`<path class="ghost" d="${HB}"/>${ARMS}${headBack(tr('rotate','0 100 96','-24 100 96',9))}${TOR}${BACK()}${hl(TRAP,9)}${arw('M106 12Q86 9 70 19',70,19,147,9)}`,['Sit tall, hold chair (right)','Tilt left ear to shoulder','Hold, breathe slowly','Return slowly']),
+ lev:fig('Seen from behind',9,`<path class="ghost" d="${HB}"/>${ARMS}${headBack(tr('rotate','0 100 96','-12 100 96',9)+tr('translate','0 0','-1 8',9),tr('translate','0 0','-6 0',9),hl('M104 62H109V92H104Z',9))}${TOR}${BACK()}${hl(LEV,9)}${arw('M68 26Q58 44 66 62',66,62,66,9)}`,['Sit tall, hold chair (right)','Nose to left armpit, look down','Hold, breathe slowly','Return slowly']),
+ sq:fig('Seen from behind',6,`<g>${tr('translate','0 0','4 0',6)}${limb(ARM)}</g><g>${tr('translate','0 0','-4 0',6)}${limb(mir(ARM))}</g>${headBack()}${TOR}${BACK(tr('translate','0 0','7 0',6),tr('translate','0 0','-7 0',6))}${hl(RH,6,RHb)}${hl(mir(RH),6,mir(RHb))}${arw('M56 140H78',78,140,0,6)}${arw('M144 140H122',122,140,180,6)}`,['Stand tall, arms relaxed','Pinch blades together','Hold 5 s, no shrug','Release']),
+ text:fig('Seen from the side',7,(()=>{const d=7;return `<rect class="prop" x="68" y="126" width="8" height="100" rx="3"/><rect class="prop" x="60" y="180" width="98" height="9" rx="3"/><rect class="prop" x="146" y="186" width="7" height="40"/><path class="ghost" d="M80 150C76 130 76 108 88 94C98 88 112 88 120 94C127 106 126 126 122 150"/><path class="ghost" d="${HS}" transform="translate(-6 -10)"/><path class="sk" d="M84 156L148 154C156 154 160 160 160 167C160 174 155 180 148 180L84 182Z"/>${limb('M150 174L148 226')}<path class="sk" d="M120 140C124 152 123 162 120 172L78 172C74 160 75 150 78 140"/><g>${tr('rotate','0 76 128','-20 76 128',d)}${limb('M104 104L132 66L84 44')}<path class="sk" d="M82 62C84 74 86 84 90 98L120 96C114 86 108 78 104 70Z"/><path class="sk" d="M80 150C76 130 76 108 88 94C98 88 112 88 120 94C127 106 126 126 122 150"/><g transform="translate(-6 -10)">${headSide}</g>${hl('M79 132C77 118 79 106 86 98L92 102C87 110 85 120 86 132Z',d)}</g>${arw('M86 8Q64 10 52 30',52,30,117,d)}`})(),['Hands behind head','Lean back over chair top','Hold, breathe out','Sit up slowly']),
+ ang:fig('Seen from the front',7,(()=>{const d=7,a='M56 112L24 112L24 64',b='M56 112L36 76L30 36';return `<rect class="wall" x="0" y="0" width="200" height="200"/><path class="gl" d="${b}"/><path class="gl" d="${mir(b)}"/>${limbA(a,b,d)}${limbA(mir(a),mir(b),d)}${headFront}${TOR}<path class="ln" d="M92 97Q76 100 58 105M108 97Q124 100 142 105M100 100V150"/>${arw('M10 74V44',10,44,-90,d)}${arw('M190 74V44',190,44,-90,d)}`})(),['Back flat on the wall','Slide arms up the wall','Hold, keep contact','Slide down, squeeze']),
+ book:fig('Seen from the head end',9,`<rect class="wall" x="6" y="22" width="188" height="174" rx="10"/><path class="ln faint" d="M6 190H194"/><path class="guide" d="M174 172A90 90 0 1 0 26 172"/><path class="arwh" d="M-2 -5L8 0L-2 5Z" transform="translate(26 172) rotate(55)"/><ellipse class="sk" cx="100" cy="150" rx="26" ry="36"/>${limb('M100 180L176 184')}<g>${tr('rotate','0 100 120','-250 100 120',9)}${limb('M100 120L174 172')}</g><rect class="prop" x="66" y="168" width="68" height="20" rx="9"/><g>${tr('rotate','0 100 148','-150 100 148',9)}<circle class="hair" cx="100" cy="148" r="21"/><path class="sk" d="M108 128.6A21 21 0 0 1 108 167.4C114 160 116 154 116 148C116 142 114 136 108 128.6Z"/><path class="sk" d="M120.5 143.5L126 148.5L120.5 153Z"/></g>`,['On your left side, knees bent','Sweep top arm over','Hold, eyes on hand','Bring it back slowly']),
+ roll:fig('Seen from behind',5,(()=>{const K='keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="5s" repeatCount="indefinite"';const s=v=>`<animateTransform attributeName="transform" type="translate" values="${v}" ${K} additive="sum"/>`;
+  return `<path class="ghost" d="${TORSO}"/>${headBack()}<g>${s('0 0;0 -10;0 -6;0 3;0 0')}${ARMS}${TOR}${BACK(s('0 0;0 0;6 0;0 0;0 0'),s('0 0;0 0;-6 0;0 0;0 0'))}<path class="hl" d="${TRAP}" opacity=".8"/><path class="hl" d="${mir(TRAP)}" opacity=".8"/></g>`})(),['Shrug up to your ears','Roll back, blades in','Press down','Relax'],'0;.25;.5;.75')
+};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const settle=root=>{if(RM)root.querySelectorAll('svg[data-d]').forEach(s=>{try{s.pauseAnimations();s.setCurrentTime(+s.dataset.d*.55)}catch(e){}})};
+const EX=[
+ {k:'chin',n:'Chin tucks',t:'Deep front neck muscles · posture reset',d:'10 × hold 3 s',s:40,h:['Sit tall, eyes level, shoulders relaxed.','Glide your head straight back, making a double chin. Do not tip your head down.','Hold 3 seconds, release, repeat.'],r:'Feel it at the base of the skull and the front of the neck, not the right shoulder.'},
+ {k:'trap',n:'Upper trap stretch',t:'Top of the shoulder · right side',d:'Hold 30 s, each side',s:60,side:1,h:['Sit on or hold the edge of the chair with your right hand.','Tilt your left ear toward your left shoulder; keep your nose pointing ahead.','Rest your left hand on your head for a little extra stretch. Breathe slowly.'],r:'Your tight side: do the left tilt twice. The stretch should be felt on the right.'},
+ {k:'lev',n:'Levator scapulae stretch',t:'Neck to shoulder blade · the sore spot',d:'Hold 30 s, each side',s:60,side:1,h:['Hold the chair edge with your right hand.','Turn your nose toward your left armpit, then look down.','Gently pull your head down with the left hand until you feel it below the right side of your neck.'],r:'This is the one for pain just below the neck on the right. Do it twice on that side.'},
+ {k:'sq',n:'Shoulder blade squeeze',t:'Rhomboids and mid trapezius',d:'12 × hold 5 s',s:40,h:['Sit or stand tall, arms by your sides.','Draw your shoulder blades back and slightly down, as if pinching a pencil between them.','Hold 5 seconds without shrugging or arching, then let go.'],r:'If the right side cramps, ease off the squeeze and keep the shoulders low.'},
+ {k:'text',n:'Thoracic extension on a chair',t:'Stiff upper back',d:'8 × slow, 2 heights',s:40,h:['Sit back so the top of the chair meets your upper back.','Hands behind your head, elbows forward.','Lean back over the chair edge and look up a little. Return. Slide down an inch and repeat.'],r:'Arch from the upper back, not the low back or the neck.'},
+ {k:'ang',n:'Wall angels',t:'Lower and mid trapezius',d:'10 slow reps',s:45,h:['Stand with your back, head and arms against a wall, arms in a goalpost shape.','Slide your arms up the wall as far as you can while keeping contact.','Slide back down to the start, squeezing the shoulder blades down.'],r:'Keep your chin tucked so the back of the head stays on the wall.'},
+ {k:'book',n:'Open book rotation',t:'Upper back rotation',d:'8 slow reps each side',s:60,side:1,h:['Lie on your side, knees bent in front, arms out straight together.','Sweep the top arm up and over to the other side, letting your chest open and your eyes follow the hand.','Pause and breathe, then return.'],r:'Lying on your left side opens up the right side of your upper back.'},
+ {k:'roll',n:'Shoulder rolls',t:'Loosen both shoulders',d:'10 backward rolls',s:30,h:['Let your arms hang.','Lift your shoulders toward your ears, roll them back and then down.','Make the circles slow and big; finish with shoulders low and relaxed.'],r:'A quick reset to repeat whenever you get up from the desk.'}
+];
+const $=id=>document.getElementById(id);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('tot').textContent=fmt(EX.reduce((a,e)=>a+e.s,0))+' min';
+$('grid').innerHTML=EX.map((e,i)=>`<article class="card"><div class="pic">${SVG[e.k]}</div><div class="txt"><h3>${i+1}. ${e.n}</h3><div class="t">${e.t}</div><div class="d">${e.d}</div><ol>${e.h.map(x=>`<li>${x}</li>`).join('')}</ol><div class="r">${e.r}</div><button data-i="${i}">Do this one</button></div></article>`).join('');settle($('grid'));
+$('dots').innerHTML=EX.map((e,i)=>`<button data-i="${i}" aria-label="Go to ${e.n}"></button>`).join('');
+const C=2*Math.PI*48;$('pr').style.strokeDasharray=C;
+let away=false;const mini=()=>{const on=away&&(run||left<EX[cur].s);$('mini').classList.toggle('on',on);$('mini').setAttribute('aria-hidden',!on);$('mgo').tabIndex=on?0:-1};
+const io=new IntersectionObserver(es=>{away=!es[0].isIntersecting;mini()});io.observe(document.querySelector('.clock'));
+let cur=0,left=EX[0].s,run=false,tick=null;
+const paint=()=>{
+ const e=EX[cur];
+ $('step').textContent=`Exercise ${cur+1} of ${EX.length} · ${e.t}`;
+ $('name').textContent=e.n;$('dose').textContent=e.d;
+ $('how').innerHTML=e.h.map(x=>`<li>${x}</li>`).join('');
+ $('sec').textContent=fmt(left);
+ $('pr').style.strokeDashoffset=C*(left/e.s);
+ $('sidecue').textContent=e.side?(left>e.s/2?'First side: stretch toward your left (works the right).':'Switch sides: now toward your right.'):e.r;
+ $('go').textContent=run?'Pause':(left<e.s?'Resume':'Start');
+ $('mn').textContent=e.n;$('mt').textContent=fmt(left);$('mgo').textContent=run?'Pause':'Resume';mini();
+ [...$('dots').children].forEach((b,i)=>{b.className=i===cur?'on':i<cur?'done':''});
+};
+const show=i=>{cur=(i+EX.length)%EX.length;left=EX[cur].s;$('stage').innerHTML=SVG[EX[cur].k];settle($('stage'));paint()};
+const stop=()=>{run=false;clearInterval(tick);tick=null};
+const step=()=>{left--;if(left<=0){if(cur<EX.length-1){show(cur+1);return}stop();left=0;$('name').textContent='Done. Nice work.';$('sec').textContent='0:00';$('go').textContent='Start';$('mini').classList.remove('on');return}paint()};
+$('go').onclick=()=>{if(run){stop();paint();return}if(left<=0)show(0);run=true;tick=setInterval(step,1000);paint()};
+$('mgo').onclick=()=>$('go').click();
+$('next').onclick=()=>show(cur+1);
+$('prev').onclick=()=>show(cur-1);
+$('reset').onclick=()=>{stop();show(0)};
+$('dots').onclick=ev=>{const b=ev.target.closest('button');if(b)show(+b.dataset.i)};
+$('grid').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;show(+b.dataset.i);$('coach').scrollIntoView({behavior:'smooth'})};
+document.addEventListener('keydown',ev=>{if(ev.target.closest('button,input'))return;if(ev.key==='ArrowRight')show(cur+1);else if(ev.key==='ArrowLeft')show(cur-1);else if(ev.key===' '){ev.preventDefault();$('go').click()}});
+show(0);
+}
+</script>
+</body>
+</html>
